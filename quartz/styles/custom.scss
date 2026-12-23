@@ -1,3 +1,22 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+body {
+  font-size: 18px;
+}
+
+h1 {
+  font-size: 1.95rem;
+}
+
+// Rules here win over Quartz's own whatever their specificity, so repeat its larger size
+// for the headings inside a note (v5 may wrap them in div.el-h1).
+.page article > h1,
+.page article .el-h1 > h1 {
+  font-size: 2rem;
+}
+
+// The site title is an h2, and Quartz's h2 font rule would replace the title font.
+.page-title {
+  font-family: var(--titleFont);
+}
