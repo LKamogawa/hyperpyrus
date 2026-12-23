@@ -20,3 +20,9 @@ h1 {
 .page-title {
   font-family: var(--titleFont);
 }
+
+// An embedded quote (![[Source#^id]]) already has the bar of a quote: drop the embed's own.
+.transclude:has(> .markdown-embed-content > .markdown-preview-view > blockquote:only-child) {
+  border-left: none;
+  padding-left: 0;
+}

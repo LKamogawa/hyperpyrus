@@ -20,7 +20,9 @@ const items: Item[] = [
   { slug: "vernissage/", name: "Vernissage", tagline: "you're invited to see my oeuvre" },
   { slug: "misc/", name: "Misc", tagline: "where the unfittable can fit" },
   // Below the line: other ways into the site, without taglines
-  { slug: "archive", name: "Archive", separated: true },
+  { slug: "quotes/", name: "Quotes", separated: true },
+  { slug: "tags/", name: "Tags" },
+  { slug: "archive", name: "Archive" },
 ]
 
 const Links: QuartzComponent = ({ fileData, displayClass }: QuartzComponentProps) => (

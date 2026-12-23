@@ -12,6 +12,7 @@ filters:
     - file.ext == "md"
     - file.name != "index"
     - file.path != this.file.path
+    - '!file.path.contains("quotes/")'
     - "!published.isEmpty()"
 formulas:
   year: published.year

@@ -17,9 +17,9 @@ for (const [name, { manifest }] of metaNames) {
 }
 if (metaNames.length === 0) console.warn(`quartz.ts: ${metaPlugin} not found, no "Updated" dates`)
 
-// "Most recent posts" is for posts: leave out the archive
+// "Most recent posts" is for posts: leave out the quotes, the tag pages and the archive
 componentRegistry.setOptionOverrides("@quartz-community/recent-notes", {
-  filter: ({ slug }: QuartzPluginData) => slug !== "archive",
+  filter: ({ slug }: QuartzPluginData) => !/^(quotes\/|tags\/|archive$)/.test(slug ?? ""),
 })
 
 // Links is a component of this site, not a plugin, so it can't be placed from quartz.config.yaml.
