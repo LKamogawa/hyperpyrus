@@ -10,6 +10,11 @@
       & > h3 {
         margin: 0;
       }
+
+      &.separated {
+        border-top: 1px solid var(--lightgray);
+        padding-top: 1rem;
+      }
     }
   }
 }

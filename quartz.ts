@@ -3,6 +3,7 @@ import ContentMeta from "./quartz/components/ContentMeta"
 import DesktopOnly from "./quartz/components/DesktopOnly"
 import Links from "./quartz/components/Links"
 import { componentRegistry } from "./quartz/components/registry"
+import { QuartzPluginData } from "./quartz/plugins/vfile"
 
 const config = await loadQuartzConfig()
 export default config
@@ -15,6 +16,11 @@ for (const [name, { manifest }] of metaNames) {
   componentRegistry.register(name, ContentMeta, metaPlugin, manifest)
 }
 if (metaNames.length === 0) console.warn(`quartz.ts: ${metaPlugin} not found, no "Updated" dates`)
+
+// "Most recent posts" is for posts: leave out the archive
+componentRegistry.setOptionOverrides("@quartz-community/recent-notes", {
+  filter: ({ slug }: QuartzPluginData) => slug !== "archive",
+})
 
 // Links is a component of this site, not a plugin, so it can't be placed from quartz.config.yaml.
 // Add it at the end of the left sidebar, also on the page types that have their own `left` slot
