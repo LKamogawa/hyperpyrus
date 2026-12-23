@@ -15,29 +15,34 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      title: Eagle Lake
+      title:
+        name: Eagle Lake
+        weights: [400]
       header: Oswald
-      body: Libertinus Math
+      body:
+        name: Libertinus Math
+        weights: [400]
+        includeItalic: false
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: rgb(255, 252, 240)
-        lightgray: rgb(230, 228, 217)
-        gray: rgb(206, 205, 195)
-        darkgray: rgb(16, 15, 15)
-        dark: rgb(16, 15, 15)
-        secondary: rgb(230, 0, 51)
-        tertiary: rgb(154, 0, 34)
+        light: "#fffcf0"
+        lightgray: "#e6e4d9"
+        gray: "#cecdc3"
+        darkgray: "#100f0f"
+        dark: "#100f0f"
+        secondary: "#e60033"
+        tertiary: "#9a0022"
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#fff23688"
       darkMode:
-        light: rgb(16, 15, 15)
-        lightgray: rgb(40, 39, 38)
-        gray: rgb(64, 62, 60)
-        darkgray: rgb(206, 205, 195)
-        dark: rgb(135, 133, 128)
-        secondary: rgb(58, 169, 159)
-        tertiary: rgb(36, 131, 123)
+        light: "#100f0f"
+        lightgray: "#282726"
+        gray: "#403e3c"
+        darkgray: "#cecdc3"
+        dark: "#878580"
+        secondary: "#3aa99f"
+        tertiary: "#24837b"
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#b3aa0288"
   links:
