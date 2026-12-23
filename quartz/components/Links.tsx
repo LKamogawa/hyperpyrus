@@ -8,7 +8,7 @@ const sections = [
   { folder: "notes", name: "Notes", tagline: "the joy to share your discoveries" },
   { folder: "essays", name: "Essays", tagline: "take a seat, I have a lot to say" },
   { folder: "daydreams", name: "Daydreams", tagline: "introspection coming out" },
-  { folder: "reviews", name: "Reviews", tagline: "my trashes and treasures" },
+  { folder: "takes", name: "Takes", tagline: "Loved it or hated it" },
   { folder: "vernissage", name: "Vernissage", tagline: "you're invited to see my oeuvre" },
   { folder: "misc", name: "Misc", tagline: "where the unfittable can fit" },
 ]

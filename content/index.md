@@ -17,7 +17,7 @@ Welcome to my [digital garden](https://jzhao.xyz/posts/networked-thought)! My na
 
 I like doing lots of different things and thinking about all kinds of stuff. One of these thoughts is that starting a website to share my achievements (and failures) is an excellent way to stimulate my creativity, to keep learning and to tame my [monkey mind](https://en.wikipedia.org/wiki/Monkey_mind).
 
-**Hyperpyrus** is where I will publish what I want to share on the internet. It can be [[notes/index|Notes]] about topics that I am studying, long-form [[essays/index|Essays]] of specific subjects, tentative of being philosophical with inner thoughts [[daydreams/index|Daydreams]], [[reviews/index|Reviews]] of things that I liked or disliked, artworks made by me on my [[vernissage/index|Vernissage]], and [[misc/index|More]]!
+**Hyperpyrus** is where I will publish what I want to share on the internet. It can be [[notes/index|Notes]] about topics that I am studying, long-form [[essays/index|Essays]] of specific subjects, tentative of being philosophical with inner thoughts [[daydreams/index|Daydreams]], [[takes/index|Takes]] of things that I liked or disliked, artworks made by me on my [[vernissage/index|Vernissage]], and [[misc/index|More]]!
 
 As this garden grows, you will know more about *The Life and Opinions of Leonardo Kamogawa, Gentleman*.
 
