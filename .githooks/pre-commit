@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Sets the dates of the notes in a commit, in their frontmatter:
+#   published  the day a note is first committed without `draft: true`
+#   modified   the day a published note is changed, from the day after it was published
+# Drafts are left alone, and so are notes where only the dates or the file name changed.
+#
+# Enable it once per clone: git config core.hooksPath .githooks
+set -euo pipefail
+
+today=$(date +%F)
+
+# get KEY < note: the value of a frontmatter property, without quotes
+get() {
+  awk -v key="$1" '
+    { sub(/\r$/, "") }
+    NR == 1 { if ($0 !~ /^---[ \t]*$/) done = 1; next }
+    /^---[ \t]*$/ { done = 1 }
+    !done && index($0, key ":") == 1 {
+      value = substr($0, length(key) + 2)
+      sub(/[ \t]+#.*$/, "", value)
+      gsub(/^[ \t"\047]+|[ \t"\047]+$/, "", value)
+      print value
+      done = 1
+    }'
+}
+
+# put KEY VALUE < note: the note with the property set, added at the end of the frontmatter
+# when it is not there yet
+put() {
+  awk -v key="$1" -v value="$2" '
+    NR == 1 && $0 !~ /^---[ \t]*\r?$/ { print "---\n" key ": " value "\n---"; done = 1 }
+    NR > 1 && !done && index($0, key ":") == 1 { print key ": " value; done = 1; next }
+    NR > 1 && !done && /^---[ \t]*\r?$/ { print key ": " value; done = 1 }
+    { print }'
+}
+
+without_dates() { grep -vE '^(date|created|published|modified):' || true; }
+
+# Sets the property in the commit and in the file on disk
+stamp() {
+  local file=$1 key=$2 mode blob tmp
+  mode=$(git ls-files -s -- ":(literal)$file" | cut -d' ' -f1)
+  blob=$(git show ":$file" | put "$key" "$today" | git hash-object -w --stdin)
+  git update-index --cacheinfo "$mode,$blob,$file"
+  if [ -f "$file" ]; then
+    tmp=$(mktemp)
+    put "$key" "$today" <"$file" >"$tmp"
+    cat "$tmp" >"$file"
+    rm -f "$tmp"
+  fi
+  echo "$file: $key $today"
+}
+
+against=HEAD
+git rev-parse -q --verify HEAD >/dev/null || against=$(git hash-object -t tree /dev/null)
+
+while IFS= read -r -d '' status; do
+  IFS= read -r -d '' old
+  file=$old
+  case $status in R*) IFS= read -r -d '' file ;; esac
+  case $file in content/*.md) ;; *) continue ;; esac
+
+  draft=$(git show ":$file" | get draft)
+  if [ "${draft,,}" = true ]; then continue; fi
+
+  published=$(git show ":$file" | get published)
+  if [ -z "$published" ]; then
+    stamp "$file" published
+  elif [ "$status" != A ] && [[ "${published:0:10}" < "$today" ]] &&
+    [ "$(git show "$against:$old" | without_dates)" != "$(git show ":$file" | without_dates)" ] &&
+    [ "$(git show ":$file" | get modified)" != "$today" ]; then
+    stamp "$file" modified
+  fi
+done < <(git diff --cached --name-status -z -M --diff-filter=AMR "$against" -- content)

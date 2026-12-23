@@ -1,6 +1,7 @@
 ---
 title: Essays
-date: 2025-02-06
+date: 2026-02-06
+published: 2026-02-06
 aliases:
   - Essays
 ---
