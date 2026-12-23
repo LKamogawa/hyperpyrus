@@ -1,10 +1,9 @@
 ---
 title:
-description: ""
+description:
 date: {{date}}
 cover:
 tags:
-  - draft
 draft: true
-permalink: 
+permalink:
 ---
