@@ -4,6 +4,6 @@ date: 2026-02-06
 published: 2026-02-06
 aliases:
   - Daydreams
+modified: 2026-12-24
 ---
-As a human, I tend to be overwhelmed by thoughts about the experiences and the environment that I am living at the moment. 
-I need to free up my processing units and memory so I can think about more things. And here is where I will store those thoughts that I want to share on the internet.
+Overwhelming thoughts about everything come when I'm idling. Normally, all of them are just stupid or funny ideas. But sometimes, one of them evolves into daydreams. No consulting, no external links. Just the connections made in my mind.
