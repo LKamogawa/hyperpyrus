@@ -2,17 +2,9 @@
 
 All files to build my digital garden, [Hyperpyrus](https://hyperpyrus.lkamogawa.com), are here! I've used [Quartz](https://quartz.jzhao.xyz/) to transform them into a beautiful static website.
 
-If you want to build one too, check the links below on the original Quartz README.
+If you want to build one too, check original Quartz README in the last section.
 
 ## Writing and publishing
-
-Work goes through three branches, always in this order:
-
-| Branch         | What it is for                                                           |
-| -------------- | ------------------------------------------------------------------------ |
-| `v5`           | Development: new notes and changes to the site, checked on this computer |
-| `preview-main` | Test deployment, to see that the site also builds on the host            |
-| `main`         | The live site                                                            |
 
 1. On `v5`, write the note inside `content/` and set `draft: false` when it is ready.
 2. Check it with `npx quartz build --serve`.
@@ -29,6 +21,8 @@ Turn on the Git hook that sets the dates, once per clone:
 ```bash
 git config core.hooksPath .githooks
 ```
+
+### The `post_hyperpyrus` function
 
 Then add the `post_hyperpyrus` function to `~/.bashrc` and run `source ~/.bashrc`. Change `root` if the repository is in another folder.
 
@@ -63,10 +57,6 @@ post_hyperpyrus() (
 )
 ```
 
-### The `post_hyperpyrus` function
-
-It commits everything changed in `content/`, plus anything already staged, and pushes it to `v5`. It never touches `preview-main` or `main`. It only runs inside this repository and on the `v5` branch. Changes outside `content/`, such as settings or styles, have to be committed by hand.
-
 ### The dates of a note
 
 The hook in `.githooks/pre-commit` writes the dates in the frontmatter on every commit, from the terminal or from Obsidian:
@@ -81,7 +71,7 @@ Drafts are left alone, and so are notes where only the dates or the file name ch
 
 ### Quotes
 
-Quotes live in `content/quotes/`, with one note per book or source. They are listed on the Quotes page, and left out of the Archive and of "Most recent posts".
+Quotes live in `content/quotes/`, with one note per author or source. They are listed on the Quotes page, and left out of the Archive and of "Most recent posts".
 
 **To add a quote:**
 
