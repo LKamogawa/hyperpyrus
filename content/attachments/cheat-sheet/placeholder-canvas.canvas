@@ -1,0 +1,10 @@
+{
+	"nodes":[
+		{"id":"group","type":"group","x":-40,"y":-60,"width":760,"height":300,"color":"5","label":"Placeholder group"},
+		{"id":"idea","type":"text","text":"**Idea**\n\nA text card, with *Markdown*.","x":0,"y":0,"width":260,"height":140,"color":"1"},
+		{"id":"draft","type":"text","text":"**Draft**\n\n- [x] Written\n- [ ] Reviewed","x":420,"y":0,"width":260,"height":180,"color":"4"}
+	],
+	"edges":[
+		{"id":"edge","fromNode":"idea","fromSide":"right","toNode":"draft","toSide":"left","label":"becomes"}
+	]
+}
