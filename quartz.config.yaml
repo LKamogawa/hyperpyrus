@@ -261,7 +261,9 @@ plugins:
     options:
       title: Most recent posts
       limit: 5
-      hideFolderPages: true # posts only: not the pages of the sections, nor the home page
+      # Posts only. quartz.ts leaves out the rest: quotes, the archive and attachments
+      hideFolderPages: true
+      hideTagPages: true
     layout:
       position: right
       priority: 60
