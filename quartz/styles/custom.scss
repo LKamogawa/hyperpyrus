@@ -262,10 +262,10 @@ ul.toc-content.overflow > li > a[aria-current] {
   }
 }
 
-// Gallery: the cards of an Obsidian Base, as in Vernissage. The properties of each work decide its
+// Gallery: the cards of an Obsidian Base with an `image`, as in Vernissage. The properties of each work decide its
 // preview: its `cover`; without one, its `excerpt`; without both, a sound wave if it has a
 // `duration`. A cover with a `duration` gets a play button. GalleryFilter.tsx adds the filter.
-.bases-cards-wrapper .bases-view-meta,
+.bases-cards-wrapper:has(.bases-card-cover) .bases-view-meta,
 body[data-slug="vernissage/index"] .page-listing,
 body:is([data-slug="vernissage/index"], [data-slug="archive"]) .bases-empty {
   // The number of cards, the list of posts that repeats them, and "No data found" without posts
@@ -300,20 +300,20 @@ body:is([data-slug="vernissage/index"], [data-slug="archive"]) .bases-empty {
   }
 }
 
-.bases-cards {
+.bases-cards:has(.bases-card-cover) {
   gap: 1.75rem 1.5rem;
 }
 
-.bases-card {
+.bases-card[hidden] {
+  display: none;
+}
+
+.bases-card:has(.bases-card-cover) {
   overflow: visible;
   border: none;
   border-radius: 0;
   background: none;
   box-shadow: none;
-
-  &[hidden] {
-    display: none;
-  }
 
   &:hover {
     box-shadow: none;
@@ -331,18 +331,17 @@ body:is([data-slug="vernissage/index"], [data-slug="archive"]) .bases-empty {
   background-color: var(--highlight);
 }
 
-.bases-card-body {
+.bases-card:has(.bases-card-cover) .bases-card-body {
   flex-flow: row wrap;
   gap: 0 0.4rem;
   padding: 0.7rem 0 0;
 }
 
-.bases-card-label,
-.bases-card-row:has(.bases-empty-value) {
+.bases-card:has(.bases-card-cover) :is(.bases-card-label, .bases-card-row:has(.bases-empty-value)) {
   display: none;
 }
 
-.bases-card-row {
+.bases-card:has(.bases-card-cover) .bases-card-row {
   color: var(--gray);
   font-size: 0.85rem;
 
@@ -358,31 +357,32 @@ body:is([data-slug="vernissage/index"], [data-slug="archive"]) .bases-empty {
     text-transform: capitalize;
   }
 
-  &[data-property$="duration"] .bases-card-value::before {
+  &:is([data-property$="duration"], [data-property="formula.made"]) .bases-card-value::before {
     content: "· ";
   }
 
-  // The first lines of a text, over the empty cover
   &[data-property$="excerpt"] {
     display: none;
-
-    .bases-card:has(.bases-card-cover.is-empty) &:not(:has(.bases-empty-value)) {
-      position: absolute;
-      inset: 0 0 auto;
-      display: flex;
-      justify-content: center;
-      overflow: hidden;
-      box-sizing: border-box;
-      aspect-ratio: 4 / 3; // as imageAspectRatio in the Base
-      padding: 1.2rem 1.4rem;
-      border-left: 3px solid var(--secondary);
-      color: var(--darkgray);
-      font-size: 1.1rem;
-      font-style: italic;
-      line-height: 1.55;
-      white-space: pre-line;
-    }
   }
+}
+
+// The first lines of a text, over the empty cover
+.bases-card:has(.bases-card-cover.is-empty)
+  .bases-card-row[data-property$="excerpt"]:not(:has(.bases-empty-value)) {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  aspect-ratio: 4 / 3; // as imageAspectRatio in the Base
+  padding: 1.2rem 1.4rem;
+  border-left: 3px solid var(--secondary);
+  color: var(--darkgray);
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.55;
+  white-space: pre-line;
 }
 
 .bases-card:has([data-property$="duration"]):not(
