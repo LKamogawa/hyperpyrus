@@ -440,6 +440,10 @@ With a width of 150 pixels:
 
 </div>
 
+That is a link, so a click opens the link instead of a bigger image:
+
+[![Round red Japanese seal of the Kamogawa family name.|150](attachments/cheat-sheet/kamogawa_hanko.svg)](https://lkamogawa.com/ "Placeholder hover text of an image with a link.")
+
 With a caption, in HTML:
 
 <figure title="Placeholder hover text of an image with a caption.">
@@ -572,6 +576,55 @@ views:
     limit: 5
 ```
 
+</div>
+
+## Gallery
+
+The cards of [[vernissage/index|Vernissage]], in HTML, because a base doesn't list samples like these. Real ones are made from the properties of each work:
+
+<div class="bases-cards-wrapper" title="Placeholder hover text of a gallery.">
+<div class="bases-cards">
+<div class="bases-card">
+<div class="bases-card-cover" style="aspect-ratio: 4 / 3; background-image: url('./attachments/cheat-sheet/business-card.png'); background-size: cover;"></div>
+<div class="bases-card-body">
+<div class="bases-card-row" data-property="formula.post"><span class="bases-card-value"><a href="#gallery">Placeholder of a drawing</a></span></div>
+<div class="bases-card-row" data-property="note.category"><span class="bases-card-value">drawing</span></div>
+<div class="bases-card-row" data-property="note.duration"><span class="bases-card-value"><span class=bases-empty-value>—</span></span></div>
+<div class="bases-card-row" data-property="formula.made"><span class="bases-card-value">Dec 26, 2026</span></div>
+<div class="bases-card-row" data-property="note.excerpt"><span class="bases-card-value"><span class=bases-empty-value>—</span></span></div>
+</div>
+</div>
+<div class="bases-card">
+<div class="bases-card-cover" style="aspect-ratio: 4 / 3; background-image: url('./attachments/cheat-sheet/business-card.png'); background-size: cover;"></div>
+<div class="bases-card-body">
+<div class="bases-card-row" data-property="formula.post"><span class="bases-card-value"><a href="#gallery">Placeholder of a film</a></span></div>
+<div class="bases-card-row" data-property="note.category"><span class="bases-card-value">film</span></div>
+<div class="bases-card-row" data-property="note.duration"><span class="bases-card-value">2:40</span></div>
+<div class="bases-card-row" data-property="formula.made"><span class="bases-card-value">Dec 26, 2026</span></div>
+<div class="bases-card-row" data-property="note.excerpt"><span class="bases-card-value"><span class=bases-empty-value>—</span></span></div>
+</div>
+</div>
+<div class="bases-card">
+<div class="bases-card-cover is-empty" style="aspect-ratio: 4 / 3;"></div>
+<div class="bases-card-body">
+<div class="bases-card-row" data-property="formula.post"><span class="bases-card-value"><a href="#gallery">Placeholder of a poem</a></span></div>
+<div class="bases-card-row" data-property="note.category"><span class="bases-card-value">poem</span></div>
+<div class="bases-card-row" data-property="note.duration"><span class="bases-card-value"><span class=bases-empty-value>—</span></span></div>
+<div class="bases-card-row" data-property="formula.made"><span class="bases-card-value">Dec 26, 2026</span></div>
+<div class="bases-card-row" data-property="note.excerpt"><span class="bases-card-value">Placeholder of a first line,<br>and of a second line.</span></div>
+</div>
+</div>
+<div class="bases-card">
+<div class="bases-card-cover is-empty" style="aspect-ratio: 4 / 3;"></div>
+<div class="bases-card-body">
+<div class="bases-card-row" data-property="formula.post"><span class="bases-card-value"><a href="#gallery">Placeholder of a song</a></span></div>
+<div class="bases-card-row" data-property="note.category"><span class="bases-card-value">music</span></div>
+<div class="bases-card-row" data-property="note.duration"><span class="bases-card-value">3:12</span></div>
+<div class="bases-card-row" data-property="formula.made"><span class="bases-card-value">Dec 26, 2026</span></div>
+<div class="bases-card-row" data-property="note.excerpt"><span class="bases-card-value"><span class=bases-empty-value>—</span></span></div>
+</div>
+</div>
+</div>
 </div>
 
 # HTML

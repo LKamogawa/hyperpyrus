@@ -17,6 +17,7 @@ filters:
     - file.name != "index"
 formulas:
   post: link(file, title)
+  made: if(note.date, note.date.format("MMM DD, YYYY"))
 views:
   - type: cards
     name: Gallery
@@ -27,6 +28,7 @@ views:
       - formula.post
       - note.category
       - note.duration
+      - formula.made
       - note.excerpt
     sort:
       - property: published
