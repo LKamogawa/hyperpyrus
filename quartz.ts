@@ -5,7 +5,12 @@ import Links from "./quartz/components/Links"
 import ReaderModeOff from "./quartz/components/ReaderModeOff"
 import TocCurrent from "./quartz/components/TocCurrent"
 import { componentRegistry } from "./quartz/components/registry"
+import { registerCondition } from "./quartz/plugins/loader/conditions"
 import { QuartzPluginData } from "./quartz/plugins/vfile"
+
+// For `condition` in quartz.config.yaml: the home page, the index of a section and the archive, which
+// have nothing to read in reader mode. Registered first, because loading the config uses it.
+registerCondition("list-page", ({ fileData }) => /(^|\/)index$|^archive$/.test(fileData.slug ?? ""))
 
 const config = await loadQuartzConfig()
 export default config

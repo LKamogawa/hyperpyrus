@@ -44,7 +44,7 @@ Everything else in `quartz/`, and all of `docs/`, is upstream Quartz. Don't edit
 - Write theme colours in hex. Quartz computes the accent colour from hex only, and `rgb()` gives black.
 - `folder` and `tag` pages have their own `left` slot, so a component added to the default layout in `quartz.ts` must be added there too (as is done for `Links`).
 - On mobile the left sidebar is a single row. Anything tall in it should be desktop only.
-- Fonts come from Google Fonts. Ask only for weights that exist: Eagle Lake (site title only) and Libertinus Math (body) only have 400. Local fonts were tried and undone. With them, nothing loads from Google, and the social preview images can still only use Google Fonts.
+- Fonts come from Google Fonts. Ask only for weights that exist: Eagle Lake (site title and section menu) and Libertinus Math (body) only have 400. Local fonts were tried and undone. With them, nothing loads from Google, and the social preview images can still only use Google Fonts.
 - `@quartz-themes/core` must stay disabled: a theme overrides our colours. The explorer and the note properties panel are off on purpose.
 - Use relative links in components (`resolveRelative`), not `/notes`.
 

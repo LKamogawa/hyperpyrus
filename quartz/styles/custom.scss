@@ -5,6 +5,26 @@ body {
   font-size: 18px;
 }
 
+// Every heading in the accent colour: page titles, headings of the notes, titles in the sidebars
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--secondary);
+
+  // The site title (an h2 too) keeps its own weight
+  &:not(.page-title) {
+    font-weight: 400;
+  }
+
+  // The title of the page: heavier than the headings of its content
+  &.article-title {
+    font-weight: 600;
+  }
+}
+
 h1 {
   font-size: 1.95rem;
 }
@@ -16,8 +36,10 @@ h1 {
   font-size: 2rem;
 }
 
-// The site title is an h2, and Quartz's h2 font rule would replace the title font.
-.page-title {
+// The site title is an h2, and Quartz's h2 font rule would replace the title font. The section
+// menu uses the same font.
+.page-title,
+.links h3 {
   font-family: var(--titleFont);
 }
 
@@ -168,7 +190,19 @@ th {
   background: var(--textHighlight);
 }
 
-// Table of contents: the section being read (see TocCurrent.tsx), in the colour of the breadcrumbs
+// Table of contents: the arrow in the colour of its title, and the entries in the font of the
+// headings, small and light
+button.toc-header {
+  color: var(--secondary);
+}
+
+ul.toc-content.overflow > li > a {
+  font-family: var(--headerFont);
+  font-size: 16px;
+  font-weight: 300;
+}
+
+// The section being read (see TocCurrent.tsx), in the colour of the breadcrumbs
 ul.toc-content.overflow > li > a[aria-current] {
   color: var(--secondary);
   opacity: 1;
@@ -180,10 +214,20 @@ ul.toc-content.overflow > li > a[aria-current] {
   fill: revert-layer;
 }
 
+// The graph needs no title
+.graph > h3 {
+  display: none;
+}
+
 // The full graph opens from the left sidebar: lift it above the arrows of the headings (layer 2).
 // `!important` because the graph's script sets layer 1 on the sidebar itself.
 .sidebar.left:has(.global-graph-outer.active) {
   z-index: 10 !important;
+}
+
+// Next to the search, no gap for a button that isn't on this page (reader mode)
+.sidebar .flex-component > div:empty {
+  display: none;
 }
 
 // Reader mode: hide the sidebars, except its button and the light/dark one. Quartz only fades

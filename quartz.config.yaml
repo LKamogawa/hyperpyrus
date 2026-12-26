@@ -19,7 +19,10 @@ configuration:
       title:
         name: Eagle Lake
         weights: [400]
-      header: Oswald
+      header:
+        name: Oswald
+        weights: [300, 400, 600, 700] # 300: table of contents; 600: page titles and links
+        includeItalic: false
       body:
         name: Libertinus Math
         weights: [400]
@@ -195,11 +198,13 @@ plugins:
     layout:
       position: beforeBody
       priority: 10
+      condition: not-index # the home page starts with its own text
   - source: "@quartz-community/content-meta"
     enabled: true
     layout:
       position: beforeBody
       priority: 20
+      condition: not-index # the home page starts with its own text
   - source: "@quartz-community/tag-list"
     enabled: true
     layout:
@@ -219,6 +224,7 @@ plugins:
   - source: "@quartz-community/reader-mode"
     enabled: true
     layout:
+      condition: not-list-page # defined in quartz.ts
       position: left
       priority: 35
       group: toolbar
@@ -255,6 +261,7 @@ plugins:
     options:
       title: Most recent posts
       limit: 5
+      hideFolderPages: true # posts only: not the pages of the sections, nor the home page
     layout:
       position: right
       priority: 60
