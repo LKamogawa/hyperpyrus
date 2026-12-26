@@ -26,6 +26,7 @@ Leonardo Kamogawa's digital garden, https://hyperpyrus.lkamogawa.com. A customis
   - `ReaderModeOff.tsx`: turns reader mode off on every new page.
   - `TocCurrent.tsx`: marks the section being read in the table of contents.
   - `GalleryFilter.tsx`: the category buttons above the gallery of `content/vernissage/index.md`, an Obsidian Base (cards).
+  - `ImageZoom.tsx`: a click on an image opens it bigger.
 - `quartz/components/pages/404.tsx`: Quartz's file, with one line added (the cat).
 - `.githooks/pre-commit`: writes the `published` and `modified` dates.
 - `content/archive.md`: every post by year, an Obsidian Base. `content/quotes/`: one note per source; left out of the archive (its filter) and of the recent posts (`quartz.ts`).
@@ -42,8 +43,8 @@ The rest of `quartz/`, and all of `docs/`, is upstream. Every upstream file we e
 - Write theme colours in hex: Quartz can't read `rgb()`.
 - `folder` and `tag` pages have their own `left` slot: add a component there too, as `quartz.ts` does for `Links`.
 - On phones the left sidebar is a single row: tall components must be desktop only.
-- Fonts come from Google Fonts; ask only for weights that exist. Eagle Lake (site title, section menu) and Libertinus Math (body) only have 400. Local fonts were tried and undone: the social images can't use them.
-- Off on purpose: `@quartz-themes/core` (it overrides our colours), the explorer and the note properties panel.
+- Fonts come from Google Fonts; ask only for weights that exist. Eagle Lake (site title, section menu) only has 400. The body is Libertinus Serif, not Libertinus Math, which is 330 KB and has no bold or italic. Local fonts were tried and undone: the social images can't use them.
+- Off on purpose: `@quartz-themes/core` (it overrides our colours), the explorer, the note properties panel, and `encrypted-pages` (a script on every page; turn it on if a note needs a password).
 - Maths is written in Typst, not LaTeX: LaTeX syntax can stop the build.
 - Use relative links in components (`resolveRelative`), not `/notes`.
 - Dates live in the frontmatter because hosts fetch only the last commit: don't switch to Git dates. The hook also runs in Obsidian's Flatpak, without Node: keep it plain bash. For bulk technical changes to notes, commit with `--no-verify`.
