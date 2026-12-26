@@ -97,7 +97,7 @@ plugins:
     order: 50
     layout:
       position: right
-      priority: 5
+      priority: 30
   - source: "@quartz-community/description"
     enabled: true
     order: 70
@@ -295,9 +295,8 @@ plugins:
     order: 50
 layout:
   sidebars:
-    # The blocks keep their full height, and a sidebar taller than the window scrolls
+    # The menu and the graph keep their full height, and the sidebar scrolls if it's too tall
     left: scroll
-    right: scroll
   groups:
     toolbar:
       priority: 35

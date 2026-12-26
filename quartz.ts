@@ -3,6 +3,7 @@ import ContentMeta from "./quartz/components/ContentMeta"
 import DesktopOnly from "./quartz/components/DesktopOnly"
 import Links from "./quartz/components/Links"
 import ReaderModeOff from "./quartz/components/ReaderModeOff"
+import TocCurrent from "./quartz/components/TocCurrent"
 import { componentRegistry } from "./quartz/components/registry"
 import { QuartzPluginData } from "./quartz/plugins/vfile"
 
@@ -36,8 +37,8 @@ const left = [...(base.defaults.left ?? [])]
 const graph = left.findIndex(({ css }) => String(css).includes(".graph"))
 left.splice(graph === -1 ? left.length : graph, 0, links)
 export const layout = await loadQuartzLayout({
-  // ReaderModeOff only adds a script, which works on every page: once is enough
-  defaults: { left: [...left, ReaderModeOff()] },
+  // ReaderModeOff and TocCurrent only add scripts, which work on every page: once is enough
+  defaults: { left: [...left, ReaderModeOff(), TocCurrent()] },
   byPageType: Object.fromEntries(
     Object.entries(base.byPageType)
       .filter(([, pageLayout]) => pageLayout.left?.length)

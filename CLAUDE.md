@@ -27,6 +27,7 @@ Leonardo Kamogawa's digital garden, https://hyperpyrus.lkamogawa.com. A customis
 | Section menu in the left sidebar (desktop only)                       | `quartz/components/Links.tsx`, `quartz/components/styles/links.scss`                                                           |
 | Dates and reading time below the title                                | `quartz/components/ContentMeta.tsx`, replaces the plugin's in `quartz.ts`                                                      |
 | Reader mode: off again on every new page                              | `quartz/components/ReaderModeOff.tsx`, added in `quartz.ts`; what it hides is in `custom.scss`                                 |
+| Table of contents: marks the section being read                       | `quartz/components/TocCurrent.tsx`, added in `quartz.ts`; its colour is in `custom.scss`                                       |
 | 404 page with the cat                                                 | `quartz/components/pages/404.tsx` (one line added to Quartz's file)                                                            |
 | Automatic `published` and `modified` dates                            | `.githooks/pre-commit`                                                                                                         |
 | Quotes: one note per source, embedded in posts with `![[Source#^id]]` | `content/quotes/`, `templates/new_quote_source.md`; left out of the archive (its filter) and of the recent posts (`quartz.ts`) |

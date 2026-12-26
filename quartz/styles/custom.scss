@@ -168,33 +168,10 @@ th {
   background: var(--textHighlight);
 }
 
-// Table of contents, as on lkamogawa.com: a line along the list, and the current section in the
-// accent colour. Quartz marks as `in-view` every heading down to the bottom of the screen, so the
-// current one is the last of them.
-ul.toc-content.overflow > li:not(.overflow-end) {
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--lightgray);
-  line-height: 1.3;
-
-  > a {
-    display: block;
-    padding: 0.2rem 0;
-    font-family: var(--headerFont);
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--gray);
-    opacity: 1;
-  }
-
-  &:has(> a.in-view):not(:has(~ li > a.in-view)) {
-    padding-left: calc(0.75rem - 1px);
-    border-left: 2px solid var(--secondary);
-  }
-
-  &:has(> a.in-view):not(:has(~ li > a.in-view)) > a,
-  > a:hover {
-    color: var(--secondary);
-  }
+// Table of contents: the section being read (see TocCurrent.tsx), in the colour of the breadcrumbs
+ul.toc-content.overflow > li > a[aria-current] {
+  color: var(--secondary);
+  opacity: 1;
 }
 
 // Typst adds `svg { fill: none; }` to every page with maths, which hides the icons of the
