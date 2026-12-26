@@ -4,6 +4,7 @@ configuration:
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
+  prefetch: hover # the default, viewport, downloads every page linked on the screen
   analytics: null
   locale: en-US
   baseUrl: hyperpyrus.lkamogawa.com
@@ -24,9 +25,9 @@ configuration:
         weights: [300, 400, 600, 700] # 300: table of contents; 600: page titles and links
         includeItalic: false
       body:
-        name: Libertinus Math
-        weights: [400]
-        includeItalic: false
+        name: Libertinus Serif
+        weights: [400, 600]
+        includeItalic: true
       code: IBM Plex Mono
     colors:
       # Flexoki (https://stephango.com/flexoki). The others are in quartz/styles/custom.scss
@@ -134,7 +135,7 @@ plugins:
     options: {}
     order: 45
   - source: "@quartz-community/encrypted-pages"
-    enabled: true
+    enabled: false # no note has a password, and it adds a script to every page
     options:
       iterations: 600000
       passwordField: password

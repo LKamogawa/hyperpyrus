@@ -2,6 +2,7 @@ import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/conf
 import ContentMeta from "./quartz/components/ContentMeta"
 import DesktopOnly from "./quartz/components/DesktopOnly"
 import GalleryFilter from "./quartz/components/GalleryFilter"
+import ImageZoom from "./quartz/components/ImageZoom"
 import Links from "./quartz/components/Links"
 import ReaderModeOff from "./quartz/components/ReaderModeOff"
 import TocCurrent from "./quartz/components/TocCurrent"
@@ -43,8 +44,8 @@ const left = [...(base.defaults.left ?? [])]
 const graph = left.findIndex(({ css }) => String(css).includes(".graph"))
 left.splice(graph === -1 ? left.length : graph, 0, links)
 export const layout = await loadQuartzLayout({
-  // These three only add scripts, which work on every page: once is enough
-  defaults: { left: [...left, ReaderModeOff(), TocCurrent(), GalleryFilter()] },
+  // The last four only add scripts, which work on every page: once is enough
+  defaults: { left: [...left, ReaderModeOff(), TocCurrent(), GalleryFilter(), ImageZoom()] },
   byPageType: Object.fromEntries(
     Object.entries(base.byPageType)
       .filter(([, pageLayout]) => pageLayout.left?.length)
