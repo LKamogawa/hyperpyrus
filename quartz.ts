@@ -2,6 +2,7 @@ import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/conf
 import ContentMeta from "./quartz/components/ContentMeta"
 import DesktopOnly from "./quartz/components/DesktopOnly"
 import Links from "./quartz/components/Links"
+import ReaderModeOff from "./quartz/components/ReaderModeOff"
 import { componentRegistry } from "./quartz/components/registry"
 import { QuartzPluginData } from "./quartz/plugins/vfile"
 
@@ -17,19 +18,26 @@ for (const [name, { manifest }] of metaNames) {
 }
 if (metaNames.length === 0) console.warn(`quartz.ts: ${metaPlugin} not found, no "Updated" dates`)
 
-// "Most recent posts" is for posts: leave out the quotes, the tag pages and the archive
+// "Most recent posts" is for posts: leave out the quotes, the tag pages, the archive, and the notes
+// and drawings kept as attachments
 componentRegistry.setOptionOverrides("@quartz-community/recent-notes", {
-  filter: ({ slug }: QuartzPluginData) => !/^(quotes\/|tags\/|archive$)/.test(slug ?? ""),
+  filter: ({ slug }: QuartzPluginData) =>
+    !/^(quotes\/|tags\/|archive$)|(^|\/)attachments\//.test(slug ?? ""),
 })
 
 // Links is a component of this site, not a plugin, so it can't be placed from quartz.config.yaml.
-// Add it at the end of the left sidebar, also on the page types that have their own `left` slot
+// Add it at the end of the left sidebar, but above the graph (recognised by its
+// styles, because it has no name), also on the page types that have their own `left` slot
 // (folder and tag). Slots that are cleared in the YAML (404) stay empty.
 // Desktop only: on mobile the sidebar is a single row, too narrow for it.
 const links = DesktopOnly(Links())
 const base = await loadQuartzLayout()
+const left = [...(base.defaults.left ?? [])]
+const graph = left.findIndex(({ css }) => String(css).includes(".graph"))
+left.splice(graph === -1 ? left.length : graph, 0, links)
 export const layout = await loadQuartzLayout({
-  defaults: { left: [...(base.defaults.left ?? []), links] },
+  // ReaderModeOff only adds a script, which works on every page: once is enough
+  defaults: { left: [...left, ReaderModeOff()] },
   byPageType: Object.fromEntries(
     Object.entries(base.byPageType)
       .filter(([, pageLayout]) => pageLayout.left?.length)

@@ -11,6 +11,7 @@ configuration:
     - private
     - templates
     - .obsidian
+    - "**/*.bib"
   theme:
     fontOrigin: googleFonts
     cdnCaching: true
@@ -25,26 +26,27 @@ configuration:
         includeItalic: false
       code: IBM Plex Mono
     colors:
+      # Flexoki (https://stephango.com/flexoki). The others are in quartz/styles/custom.scss
       lightMode:
-        light: "#fffcf0"
-        lightgray: "#e6e4d9"
-        gray: "#cecdc3"
-        darkgray: "#100f0f"
-        dark: "#100f0f"
-        secondary: "#e60033"
-        tertiary: "#9a0022"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#fffcf0" # paper
+        lightgray: "#e6e4d9" # base-100
+        gray: "#6f6e69" # base-600, also used for text
+        darkgray: "#100f0f" # black
+        dark: "#100f0f" # black
+        secondary: "#e60033" # not Flexoki: red of lkamogawa.com
+        tertiary: "#9a0022" # not Flexoki: the same red, darker
+        highlight: "#87858026" # base-500, 15%
+        textHighlight: "#f1d67e" # yellow-150
       darkMode:
-        light: "#100f0f"
-        lightgray: "#282726"
-        gray: "#403e3c"
-        darkgray: "#cecdc3"
-        dark: "#878580"
-        secondary: "#3aa99f"
-        tertiary: "#24837b"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#100f0f" # black
+        lightgray: "#282726" # base-900
+        gray: "#878580" # base-500, also used for text
+        darkgray: "#cecdc3" # base-200
+        dark: "#cecdc3" # base-200
+        secondary: "#3aa99f" # cyan-400
+        tertiary: "#5abdac" # cyan-300
+        highlight: "#87858026" # base-500, 15%
+        textHighlight: "#664d01" # yellow-800
   links:
     markdownLinkResolution: shortest
   contentIndex:
@@ -90,11 +92,12 @@ plugins:
     order: 30
   - source: "@quartz-community/table-of-contents"
     enabled: true
+    options:
+      maxDepth: 1
     order: 50
     layout:
-      position: left
-      priority: 40
-      display: desktop-only
+      position: right
+      priority: 5
   - source: "@quartz-community/description"
     enabled: true
     order: 70
@@ -104,7 +107,11 @@ plugins:
       renderEngine: typst
     order: 80
   - source: "@quartz-community/citations"
-    enabled: false
+    enabled: true
+    options:
+      # Empty: each page sets its own in its `bibliography` property
+      bibliographyFile: ""
+      linkCitations: true
     order: 85
   - source: "@quartz-community/ox-hugo"
     enabled: false
@@ -167,8 +174,9 @@ plugins:
   - source: "@quartz-community/graph"
     enabled: true
     layout:
-      position: right
-      priority: 10
+      position: left # quartz.ts puts the section menu above it
+      priority: 90
+      display: desktop-only
   - source: "@quartz-community/search"
     enabled: true
     layout:
@@ -250,6 +258,7 @@ plugins:
     layout:
       position: right
       priority: 60
+      condition: is-index # the home page: the other sections already list their posts by date
   - source: "@quartz-community/spacer"
     enabled: true
     options: {}
@@ -285,6 +294,10 @@ plugins:
       exportPadding: 20
     order: 50
 layout:
+  sidebars:
+    # The blocks keep their full height, and a sidebar taller than the window scrolls
+    left: scroll
+    right: scroll
   groups:
     toolbar:
       priority: 35

@@ -26,3 +26,205 @@ h1 {
   border-left: none;
   padding-left: 0;
 }
+
+// Tasks: Quartz ticks and crosses out every one that isn't `[ ]`. Keep that for `[x]`,
+// cross out `[-]` without the tick, and give the others their own mark.
+.page
+  article
+  li[data-task]:not([data-task=""], [data-task="x"], [data-task="X"], [data-task="-"]):has(
+    > input[type="checkbox"]:checked
+  ) {
+  color: inherit;
+  text-decoration: none;
+}
+
+@each $task, $mark in ("/": "/", "-": "–", ">": "›", "?": "?", "!": "!") {
+  li[data-task="#{$task}"] > input[type="checkbox"]:checked::after {
+    content: $mark;
+    inset: 0;
+    width: auto;
+    height: auto;
+    border: none;
+    transform: none;
+    color: var(--light);
+    font: bold 13px/14px var(--codeFont);
+    text-align: center;
+  }
+}
+
+// Embedded pages and PDFs: a thin border, counted in their width so they don't stick out.
+article iframe:not(.youtube) {
+  box-sizing: border-box;
+  border: 1px solid var(--lightgray);
+  border-radius: 5px;
+}
+
+// List of references of the citations, at the end of the page
+.references {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lightgray);
+
+  .csl-entry {
+    margin-bottom: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+// Colours: Flexoki (https://stephango.com/flexoki), for what quartz.config.yaml can't set.
+// Light theme: the 600 tones, or the 700 ones where 600 is too pale for text on paper.
+// Dark theme: the 400 tones, and red-300, as on lkamogawa.com.
+:root {
+  --red: #af3029;
+  --orange: #9d4310;
+  --yellow: #8e6b01;
+  --green: #536907;
+  --cyan: #1c6c66;
+  --blue: #205ea6;
+  --purple: #5e409d;
+
+  // Code, with the names that Obsidian uses
+  --code-normal: var(--darkgray);
+  --code-comment: var(--gray);
+  --code-punctuation: var(--gray);
+  --code-operator: var(--gray);
+  --code-keyword: var(--green);
+  --code-string: var(--cyan);
+  --code-function: var(--orange);
+  --code-value: var(--purple);
+  --code-property: var(--blue);
+  --code-tag: var(--blue);
+  --code-important: var(--red);
+}
+
+:root[saved-theme="dark"] {
+  --red: #e8705f;
+  --orange: #da702c;
+  --yellow: #d0a215;
+  --green: #879a39;
+  --cyan: #3aa99f;
+  --blue: #4385be;
+  --purple: #8b7ec8;
+}
+
+// Callouts, by type. The border and the background are paler versions of the same colour.
+$callouts: (
+  "note": "blue",
+  "abstract": "cyan",
+  "info": "cyan",
+  "todo": "cyan",
+  "tip": "green",
+  "success": "green",
+  "question": "yellow",
+  "warning": "orange",
+  "failure": "red",
+  "danger": "red",
+  "bug": "red",
+  "example": "purple",
+);
+
+.callout[data-callout] {
+  --color: var(--blue);
+  --border: color-mix(in srgb, var(--color) 30%, transparent);
+  --bg: color-mix(in srgb, var(--color) 8%, transparent);
+}
+
+@each $type, $colour in $callouts {
+  .callout[data-callout="#{$type}"] {
+    --color: var(--#{$colour});
+  }
+}
+
+.callout[data-callout="quote"] {
+  --color: var(--secondary);
+  --border: var(--lightgray);
+  --bg: var(--highlight);
+}
+
+// Highlights with a colour (==🔴 text==): the 400 tones on both themes. Quartz makes them paler.
+$highlights: (
+  "red": #d14d41,
+  "orange": #da702c,
+  "yellow": #d0a215,
+  "green": #879a39,
+  "blue": #4385be,
+  "purple": #8b7ec8,
+);
+
+@each $name, $colour in $highlights {
+  mark.text-highlight[data-highlight="#{$name}"] {
+    --highlight-colour: #{$colour};
+  }
+}
+
+// The line below table headers uses the grey of text, which is too strong for a line
+th {
+  border-bottom-color: color-mix(in srgb, var(--gray) 45%, transparent);
+}
+
+// Words found by the search: like highlighted text, so they can be read on both themes
+.search .search-layout .highlight,
+.search .search-preview > .preview-container .highlight {
+  background: var(--textHighlight);
+}
+
+// Table of contents, as on lkamogawa.com: a line along the list, and the current section in the
+// accent colour. Quartz marks as `in-view` every heading down to the bottom of the screen, so the
+// current one is the last of them.
+ul.toc-content.overflow > li:not(.overflow-end) {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--lightgray);
+  line-height: 1.3;
+
+  > a {
+    display: block;
+    padding: 0.2rem 0;
+    font-family: var(--headerFont);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--gray);
+    opacity: 1;
+  }
+
+  &:has(> a.in-view):not(:has(~ li > a.in-view)) {
+    padding-left: calc(0.75rem - 1px);
+    border-left: 2px solid var(--secondary);
+  }
+
+  &:has(> a.in-view):not(:has(~ li > a.in-view)) > a,
+  > a:hover {
+    color: var(--secondary);
+  }
+}
+
+// Typst adds `svg { fill: none; }` to every page with maths, which hides the icons of the
+// site (light/dark, reader mode). Go back to Quartz's own rules, except in the equations.
+:root:has(svg.typst-doc) svg:not(.typst-doc) {
+  fill: revert-layer;
+}
+
+// The full graph opens from the left sidebar: lift it above the arrows of the headings (layer 2).
+// `!important` because the graph's script sets layer 1 on the sidebar itself.
+.sidebar.left:has(.global-graph-outer.active) {
+  z-index: 10 !important;
+}
+
+// Reader mode: hide the sidebars, except its button and the light/dark one. Quartz only fades
+// them, and shows them again on hover. ReaderModeOff.tsx turns it off on the next page.
+:root[reader-mode="on"] {
+  .sidebar.left {
+    opacity: 1;
+    visibility: hidden;
+
+    // The buttons, and the search opened with the keyboard
+    .readermode,
+    .darkmode,
+    .search-container {
+      visibility: visible;
+    }
+  }
+
+  .sidebar.right {
+    display: none;
+  }
+}
