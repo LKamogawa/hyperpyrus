@@ -86,7 +86,26 @@ Quotes live in `content/quotes/`, with one note per author or source. They are l
    ^the-way
    ```
 
-3. Set `draft: false`. Quotes from a draft don't show in other notes.
+3. To cite a book or an article, add its entry to `content/quotes/references.bib`, which all the quotes share:
+
+   ```bibtex
+   @book{aurelius2002,
+     author    = {Aurelius, Marcus},
+     title     = {Meditations},
+     publisher = {Modern Library},
+     year      = {2002}
+   }
+   ```
+
+   Then put its key after the source, with the page:
+
+   ```markdown
+   > — Marcus Aurelius, _Meditations_ [@aurelius2002, p. 10]
+   ```
+
+   It shows as "(Aurelius, 2002, p. 10)", with a link to the full reference on the page of the source. The notes that embed the quote don't need a `bibliography`. For other sources, such as films, delete the `[@key, p. 1]` of the template. A key that isn't in the file shows as typed, without a warning. Don't write comments in `references.bib`: they can stop the build.
+
+4. Set `draft: false`. Quotes from a draft don't show in other notes.
 
 **To embed a quote in a note**, link to its ID with a `!` in front:
 
@@ -96,7 +115,7 @@ Quotes live in `content/quotes/`, with one note per author or source. They are l
 
 It shows on its own line, formatted as a quote. In Obsidian, type `![[Meditations#^` and choose the quote from the list; if it has no ID yet, Obsidian creates one. Without the `!`, it is a normal link to the quote.
 
-To embed every quote of a source, leave out the ID: `![[Meditations]]`.
+To embed every quote of a source, leave out the ID: `![[Meditations]]`. If it has citations, its list of references comes too.
 
 Don't change an ID that is already in use: the notes that embed it would lose the quote.
 
