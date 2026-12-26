@@ -1,30 +1,25 @@
 # Hyperpyrus
 
-All files to build my digital garden, [Hyperpyrus](https://hyperpyrus.lkamogawa.com), are here! I've used [Quartz](https://quartz.jzhao.xyz/) to transform them into a beautiful static website.
-
-If you want to build one too, check original Quartz README in the last section.
+The files of my digital garden, [Hyperpyrus](https://hyperpyrus.lkamogawa.com), built with [Quartz](https://quartz.jzhao.xyz/). To build one too, start from the original Quartz README, in the last section.
 
 ## Writing and publishing
 
-1. On `v5`, write the note inside `content/` and set `draft: false` when it is ready.
+1. On `v5`, write the note inside `content/`, and set `draft: false` when it's ready.
 2. Check it with `npx quartz build --serve`.
-3. Commit and push it to `v5` with `post_hyperpyrus "post: my new note"`.
+3. Commit and push it to `v5`: `post_hyperpyrus "post: my new note"`.
 4. Send it to the test deployment: `git push origin v5:preview-main`.
-5. If the deployment and the preview are fine, publish it: `git push origin origin/preview-main:main`. This publishes what is on `preview-main`, even if `v5` has newer commits.
+5. If the deployment is fine, publish what is on `preview-main`: `git push origin origin/preview-main:main`.
 
-If one of these pushes is rejected, the other branch has a commit that `v5` doesn't, such as the merge commit of a pull request. Don't force it: run `git pull --no-rebase origin <branch>` on `v5`, and start again from step 3.
+If a push is rejected, the other branch has a commit that `v5` doesn't, such as a merge. Don't force it: run `git pull --no-rebase origin <branch>` on `v5` and start again from step 3.
 
-### Setup on a new computer
-
-Turn on the Git hook that sets the dates, once per clone:
+## Setup on a new computer
 
 ```bash
-git config core.hooksPath .githooks
+npm ci                                  # install Quartz
+git config core.hooksPath .githooks     # turn on the hook that sets the dates
 ```
 
-### The `post_hyperpyrus` function
-
-Then add the `post_hyperpyrus` function to `~/.bashrc` and run `source ~/.bashrc`. Change `root` if the repository is in another folder.
+Then add this function to `~/.bashrc` and run `source ~/.bashrc`. Change `root` if the repository is in another folder.
 
 ```bash
 post_hyperpyrus() (
@@ -57,67 +52,73 @@ post_hyperpyrus() (
 )
 ```
 
-### The dates of a note
+## Writing a note
 
-The hook in `.githooks/pre-commit` writes the dates in the frontmatter on every commit, from the terminal or from Obsidian:
+`/cheat-sheet` shows every element a note can have, and `content/cheat-sheet.md` shows how to write it. Start sections with `#`: the table of contents lists only level 1 headings, and shows up when there are at least two.
 
-| Property    | Set by  | Meaning                                                                                                   |
-| ----------- | ------- | --------------------------------------------------------------------------------------------------------- |
-| `date`      | By hand | Creation date, for reference. Only shown while the note has no `published` date.                          |
-| `published` | Hook    | The day the note is first committed without `draft: true`. Shown on the page, and used in lists and RSS.  |
-| `modified`  | Hook    | The day a published note is changed, from the day after it was published. Shown as "Updated" on the page. |
+### Attachments and references
 
-Drafts are left alone, and so are notes where only the dates or the file name changed. A `published` date set by hand is kept. To commit without changing any dates, use `git commit --no-verify`.
+Keep the files of a note in `attachments/<name of the note>/`, next to it. To cite sources, put a `references.bib` there and set its path, from the root of the repository, in the note:
+
+```yaml
+bibliography: content/notes/attachments/my-note/references.bib
+```
+
+Then cite with `[@key]` or `[@key, p. 10]`. A wrong path, or a comment in the `.bib` file, can stop the build. A key that isn't in the file shows as typed, without a warning.
+
+### Dates
+
+A Git hook writes the dates in the frontmatter on every commit, from the terminal or from Obsidian:
+
+| Property    | Set by  | Meaning                                                                               |
+| ----------- | ------- | ------------------------------------------------------------------------------------- |
+| `date`      | By hand | Creation date. Only shown while the note has no `published` date.                     |
+| `published` | Hook    | The first commit without `draft: true`. Used on the page, in lists and in RSS.        |
+| `modified`  | Hook    | The last change, from the day after it was published. Shown as "Updated" on the page. |
+
+Drafts are left alone, and so are notes where only the dates or the file name changed. A `published` date set by hand is kept. To commit without changing dates, use `git commit --no-verify`.
+
+### Artworks
+
+Create each work in `content/vernissage/` with the `new_artwork` template. The gallery of the Vernissage page shows it as a card, from these properties:
+
+| Property   | Meaning                                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------------------ |
+| `category` | One word or more: music, poem, tale, photography... A new category gets its own filter button.               |
+| `cover`    | Preview image, for any kind of work: `"[[my-song-cover.png]]"`. Cropped to 4:3. Also used on social media.   |
+| `duration` | For music and videos, in quotes: `"3:12"`. Adds a play button to the cover, or a sound wave without a cover. |
+| `excerpt`  | For texts: the first lines, shown when there is no `cover`.                                                  |
+
+Give each cover a unique file name, so the link finds the right one.
 
 ### Quotes
 
-Quotes live in `content/quotes/`, with one note per author or source. They are listed on the Quotes page, and left out of the Archive and of "Most recent posts".
+Quotes live in `content/quotes/`, one note per author or source. They are listed on the Quotes page, not in the Archive or in "Most recent posts".
 
-**To add a quote:**
-
-1. Create a note for the source in `content/quotes/` with the `new_quote_source` template, or open the one it already has.
-2. Write the quote, then an empty line, then an ID for it. An ID starts with `^` and can have letters, numbers and hyphens:
-
-   ```markdown
-   > What stands in the way becomes the way.
-   >
-   > — Marcus Aurelius, _Meditations_
-
-   ^the-way
-   ```
-
-3. To cite a book or an article, add its entry to `content/quotes/references.bib`, which all the quotes share:
-
-   ```bibtex
-   @book{aurelius2002,
-     author    = {Aurelius, Marcus},
-     title     = {Meditations},
-     publisher = {Modern Library},
-     year      = {2002}
-   }
-   ```
-
-   Then put its key after the source, with the page:
-
-   ```markdown
-   > — Marcus Aurelius, _Meditations_ [@aurelius2002, p. 10]
-   ```
-
-   It shows as "(Aurelius, 2002, p. 10)", with a link to the full reference on the page of the source. The notes that embed the quote don't need a `bibliography`. For other sources, such as films, delete the `[@key, p. 1]` of the template. A key that isn't in the file shows as typed, without a warning. Don't write comments in `references.bib`: they can stop the build.
-
-4. Set `draft: false`. Quotes from a draft don't show in other notes.
-
-**To embed a quote in a note**, link to its ID with a `!` in front:
+**To add a quote**, open the note of its source, or create it with the `new_quote_source` template and set `draft: false`. After the quote, leave an empty line and write an ID, with letters, numbers and hyphens:
 
 ```markdown
-![[Meditations#^the-way]]
+> What stands in the way becomes the way.
+>
+> — Marcus Aurelius, _Meditations_ [@aurelius2002, p. 10]
+
+^the-way
 ```
 
-It shows on its own line, formatted as a quote. In Obsidian, type `![[Meditations#^` and choose the quote from the list; if it has no ID yet, Obsidian creates one. Without the `!`, it is a normal link to the quote.
+The `[@key, p. 10]` is optional. Its source goes in `content/quotes/references.bib`, which all the quotes share:
 
-To embed every quote of a source, leave out the ID: `![[Meditations]]`. If it has citations, its list of references comes too.
+```bibtex
+@book{aurelius2002,
+  author    = {Aurelius, Marcus},
+  title     = {Meditations},
+  publisher = {Modern Library},
+  year      = {2002}
+}
+```
 
-Don't change an ID that is already in use: the notes that embed it would lose the quote.
+**To embed it in a note**, write `![[Meditations#^the-way]]` on its own line. In Obsidian, type `![[Meditations#^` and choose the quote. Without the `!` it's a normal link, and without the ID it embeds every quote of the source, with its references.
+
+Don't change an ID in use: the notes that embed it would lose the quote.
 
 # Quartz v5
 
