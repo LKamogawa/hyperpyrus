@@ -30,17 +30,30 @@ post_hyperpyrus() (
     exit 1
   fi
 
+  cd "$root" || exit 1
+
   if [ "$(git branch --show-current)" != "v5" ]; then
     echo "You're not on v5. Run: git switch v5"
     exit 1
   fi
 
-  if [ -z "$1" ]; then
+  if [ "$#" -ne 1 ] || [ -z "$1" ]; then
     echo 'Usage: post_hyperpyrus "post: my new note"'
     exit 1
   fi
 
-  cd "$root" && git add content || exit 1
+  if [ "$(git config core.hooksPath)" != ".githooks" ]; then
+    echo "The dates hook is off. Run: git config core.hooksPath .githooks"
+    exit 1
+  fi
+
+  if ! git diff --cached --quiet -- . ':!content'; then
+    echo "There are staged changes outside content/. Commit or unstage them first:"
+    git diff --cached --name-only -- . ':!content'
+    exit 1
+  fi
+
+  git add content || exit 1
 
   if git diff --cached --quiet; then
     echo "Nothing new to commit, pushing existing commits."
@@ -85,6 +98,7 @@ Create each work in `content/vernissage/` with the `new_artwork` template. The g
 | Property   | Meaning                                                                                                      |
 | ---------- | ------------------------------------------------------------------------------------------------------------ |
 | `category` | One word or more: music, poem, tale, photography... A new category gets its own filter button.               |
+| `date`     | The day you made the work, shown on its card. The template writes today's date: change it if needed.         |
 | `cover`    | Preview image, for any kind of work: `"[[my-song-cover.png]]"`. Cropped to 4:3. Also used on social media.   |
 | `duration` | For music and videos, in quotes: `"3:12"`. Adds a play button to the cover, or a sound wave without a cover. |
 | `excerpt`  | For texts: the first lines, shown when there is no `cover`.                                                  |
